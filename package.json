@@ -1,0 +1,68 @@
+{
+  "name": "luovell-typescript",
+  "version": "0.1.0",
+  "description": "Stream XLSX and CSV rows, fill Excel and Word templates and render Office documents as PDF in Node.js.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "keywords": [
+    "luovell",
+    "typescript",
+    "excel",
+    "xlsx",
+    "csv",
+    "docx",
+    "pdf",
+    "streaming",
+    "templates"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "luovell": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "FEATURES.md",
+    "LICENSE",
+    "reference/README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.mjs",
+    "test:interop": "npm run build && node reference/interop.mjs",
+    "test:package": "node scripts/package.mjs",
+    "demo": "npm run build && node examples/report.mjs",
+    "bench": "npm run build && node scripts/bench.mjs",
+    "format": "prettier --write src test scripts examples reference/*.mjs package.json tsconfig*.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": ">=0.9",
+    "pdfkit": ">=0.15",
+    "saxes": ">=6",
+    "yauzl": ">=3.4",
+    "yazl": ">=3.3"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "@types/pdfkit": ">=0.13",
+    "@types/yauzl": ">=3.4",
+    "@types/yazl": ">=3.3",
+    "prettier": ">=3",
+    "typescript": ">=5.7"
+  }
+}

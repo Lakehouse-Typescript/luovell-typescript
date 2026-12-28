@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/luovell-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/luovell-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/luovell-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/luovell-typescript/issues"
   },
@@ -44,6 +44,7 @@
     "examples",
     "README.md",
     "FEATURES.md",
+    "GUIDE.md",
     "LICENSE",
     "reference/README.md"
   ],

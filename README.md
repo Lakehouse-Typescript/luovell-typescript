@@ -2,9 +2,11 @@
 
 Stream XLSX and CSV rows, fill Excel and Word templates, and export Office documents to PDF. This independent implementation of [Apache Luovell](https://github.com/apache/luovell) includes an ES module and the `luovell` CLI.
 
-Node.js 20.19+ · [Features](FEATURES.md) · [Apache 2.0](LICENSE)
+Node.js 20.19+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
-## Try it locally
+<a id="try-it-locally"></a>
+
+## Quick start
 
 Use Node.js 20.19 or newer. From the checkout, run the following commands.
 

@@ -105,8 +105,9 @@ export async function* parseCsv(
 async function* csvLines(rows: Rows, options: CsvExportOptions) {
   const sep = delimiter(options.separator);
   if (options.bom) yield "\uFEFF";
+  let first = true;
   for await (const { values } of tabulate(rows, options)) {
-    const fields = Array.from(values, (input) => {
+    const fields = Array.from(values, (input, i) => {
       const { value, formula } = asCell(input);
       let text = display(value ?? (formula ? "=" + formula.replace(/^=/, "") : null));
       if (
@@ -116,10 +117,13 @@ async function* csvLines(rows: Rows, options: CsvExportOptions) {
         /^[=+\-@\t\r]/.test(text)
       )
         text = "'" + text;
-      return text.includes(sep) || /["\r\n]/.test(text)
+      return text.includes(sep) ||
+        /["\r\n]/.test(text) ||
+        (first && i === 0 && text.startsWith("\uFEFF"))
         ? '"' + text.replaceAll('"', '""') + '"'
         : text;
     });
+    first = false;
     yield fields.join(sep) + (options.newline ?? "\r\n");
   }
 }

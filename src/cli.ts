@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
@@ -14,7 +15,14 @@ import {
   type PdfOptions,
 } from "./index.js";
 
-const usage = `luovell — stream spreadsheets and fill Office templates
+const usage = `Usage: luovell <command> [options]
+
+Stream spreadsheets and fill Office templates.
+
+  -h, --help  Show this help
+  --version   Print the package version
+
+Examples:
 
   luovell sheets book.xlsx
   luovell query input.xlsx [--header] [--sheet NAME] [--start B2] [--end F80]
@@ -36,6 +44,7 @@ async function main() {
     allowPositionals: true,
     options: {
       help: { type: "boolean", short: "h" },
+      version: { type: "boolean" },
       header: { type: "boolean" },
       "no-header": { type: "boolean" },
       sheet: { type: "string" },
@@ -52,6 +61,7 @@ async function main() {
       bom: { type: "boolean" },
     },
   });
+  if (v.version) return console.log(createRequire(import.meta.url)("../package.json").version);
   if (v.help || !command || command === "help") {
     console.log(usage);
     return;
@@ -122,6 +132,11 @@ async function main() {
   }
 }
 main().catch((error: unknown) => {
-  console.error("luovell: " + (error instanceof Error ? error.message : String(error)));
+  if (error instanceof Error && "code" in error && error.code === "ERR_PARSE_ARGS_UNKNOWN_OPTION") {
+    const message = error.message.split(". To specify a positional argument")[0];
+    console.error(`luovell: ${message}\nRun luovell --help for usage.`);
+  } else {
+    console.error("luovell: " + (error instanceof Error ? error.message : String(error)));
+  }
   process.exitCode = 1;
 });

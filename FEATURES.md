@@ -87,7 +87,7 @@ CSV uses a comma and CRLF by default. Set `separator`, `newline`, `bom` or `esca
 - In Excel, a whole-cell placeholder retains the value type. Mixed content produces text. Row expansion adjusts worksheet dimensions, filters and merged ranges. The formula template `$=SUM(C{{$enumrowstart}}:C{{$enumrowend}})` uses the latest collection's first and last output rows. Use this syntax for totals over repeated data.
 - In Word, placeholders may span runs. The replacement uses the first run's formatting. Newlines become Word line breaks. Headers, footers, footnotes and endnotes use the same syntax. A nested collection inside a table can use `{{foreach{{teams.members.name}}endforeach}}`.
 
-Use ordinary worksheet ranges and direct cell references for row expansion. Advanced workbook features such as charts, named ranges, Excel tables and cross-sheet formulas retain their original package references. Template processing builds the edited XML parts in memory.
+Use ordinary worksheet ranges and direct cell references for row expansion. A copied formula adjusts local relative rows, including whole-row ranges. Absolute rows, quoted text, table columns and cross-sheet ranges keep their original references. A relative reference outside rows 1 through 1,048,576 becomes `#REF!`. Excel calculates copied formulas when it opens the workbook. Charts and named ranges retain their original package references. Template processing builds the edited XML parts in memory.
 
 ## PDF
 

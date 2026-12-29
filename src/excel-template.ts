@@ -5,6 +5,39 @@ import { cellData, decodeString } from "./styles.js";
 import type { SharedStrings } from "./workbook.js";
 import { children, create, elements } from "./xml.js";
 
+function shiftRows(formula: string, delta: number) {
+  // Keep a sheet name and both ends of a qualified range together. Brackets
+  // can nest in structured references, whose labels can also look like cells.
+  const tokens =
+    /"(?:[^"]|"")*"|'(?:[^']|'')*'|\[|\]|[\p{L}\p{M}\p{N}_.$\\]+(?:\s*:\s*[\p{L}\p{M}\p{N}_.$\\]+)?/gu;
+  let depth = 0;
+  return formula.replace(tokens, (token, offset: number) => {
+    if (token === "[") depth++;
+    if (token === "]") depth = Math.max(0, depth - 1);
+    const next = formula[offset + token.length];
+    if (
+      depth ||
+      token.startsWith('"') ||
+      token.startsWith("'") ||
+      formula[offset - 1] === "!" ||
+      next === "!" ||
+      next === "(" ||
+      next === "["
+    )
+      return token;
+    const rowsOnly = /^\$?\d+\s*:\s*\$?\d+$/.test(token);
+    return token.replace(/[^\s:]+/g, (ref) => {
+      const match = /^(\$?[A-Za-z]{1,3})?([1-9]\d{0,6})$/.exec(ref);
+      if (!match || (!match[1] && !rowsOnly) || Number(match[2]) > maxRow) return ref;
+      const column = match[1] ?? "";
+      const name = column.replace(/^\$/, "").toUpperCase();
+      if (name.length === 3 && name > "XFD") return ref;
+      const row = Number(match[2]) + delta;
+      return row < 1 || row > maxRow ? "#REF!" : column + row;
+    });
+  });
+}
+
 function cellText(cell: Element, strings: SharedStrings) {
   const t = cell.getAttribute("t");
   if (t === "inlineStr")
@@ -111,18 +144,16 @@ export async function fillWorksheet(doc: Document, strings: SharedStrings, ctx: 
       const n = start + i;
       if (n > maxRow) throw new RangeError("Template exceeds Excel row limit");
       output.setAttribute("r", String(n));
+      let col = 0;
       for (const [j, cell] of children(output, "c").entries()) {
         const ref = cell.getAttribute("r");
-        const col = ref ? position(ref).column : j + 1;
+        col = ref ? position(ref).column : col + 1;
         cell.setAttribute("r", columnName(col) + n);
         if (texts[j].includes("{{") || texts[j].startsWith("$=")) replace(cell, texts[j], binding);
         else {
           const formula = children(cell, "f")[0];
           if (formula && formula.textContent && original !== n) {
-            formula.textContent = formula.textContent.replace(
-              /"(?:[^"]|"")*"|(?<![\w.!])(\$?[A-Z]{1,3})(\d+)\b(?!\()/g,
-              (token, col, row) => (col ? col + Math.max(1, Number(row) + n - original) : token),
-            );
+            formula.textContent = shiftRows(formula.textContent, n - original);
             for (const v of children(cell, "v")) cell.removeChild(v);
           }
         }

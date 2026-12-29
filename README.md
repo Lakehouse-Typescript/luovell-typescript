@@ -1,6 +1,6 @@
-# Luovell TypeScript — Excel, CSV and PDF reports in Node.js
+# Luovell TypeScript
 
-Stream XLSX and CSV rows, fill Excel and Word templates, and export Office documents to PDF. This independent implementation of [Apache Luovell](https://github.com/apache/luovell) includes an ES module and the `luovell` CLI.
+Turn an Excel workbook into a CSV file or a PDF from Node.js. The `luovell` CLI and JavaScript module also let you stream spreadsheet rows and fill Excel and Word templates. This is an independent implementation of [Apache Luovell](https://github.com/apache/luovell).
 
 Node.js 20.19+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
@@ -8,7 +8,7 @@ Node.js 20.19+ · [Quick start](#quick-start) · [Features](https://github.com/L
 
 ## Quick start
 
-Use Node.js 20.19 or newer. From the checkout, run the following commands.
+Build an inventory report, then read the first two products from the workbook. Start in the repository root.
 
 ```sh
 npm ci
@@ -16,15 +16,15 @@ npm run demo
 node dist/cli.js query artifacts/inventory.xlsx --header --limit 2
 ```
 
-The demo builds the package and writes an inventory workbook, CSV and PDF under `artifacts/`. The query returns **Maple desk** and **Reading lamp**, with totals of €1,560 and €540. Increase `--limit` to 3 to include **Desk tray**.
+Look in `artifacts/` for `inventory.xlsx`, `inventory.csv` and `inventory.pdf`. The query returns **Maple desk** (€1,560) and **Reading lamp** (€540). Try `--limit 3` to include **Desk tray** (€370).
 
-To use the package in another local project, run `npm pack` here. In the
-other project, run `npm install /path/to/luovell-typescript-0.1.0.tgz` with
-the path to the archive you just created. Check the local CLI with `npx luovell --help`.
+## Install the local build
+
+Run `npm pack` in the repository root. In your app, install the resulting archive with `npm install /path/to/luovell-typescript-0.1.0.tgz` and check the CLI with `npx luovell --help`.
 
 ## Stream a workbook
 
-Save this as `books.mjs` in the built checkout and run `node books.mjs`. The generator writes two rows to `books.xlsx`. Reading them back prints `Rivers 5` and `Roads 2`.
+Save this as `books.mjs` in the repository root and run `node books.mjs`. The generator writes two rows to `books.xlsx`. Reading them back prints `Rivers 5` and `Roads 2`.
 
 ```ts
 import { query, saveAs } from "luovell-typescript";

@@ -26,7 +26,8 @@ export function parse(xml: string): Document {
   }).parseFromString(xml.replace(/^\uFEFF/, ""), "application/xml");
 }
 export function serialize(doc: Document) {
-  return new XMLSerializer().serializeToString(doc);
+  // XML readers normalize literal carriage returns before parsing text.
+  return new XMLSerializer().serializeToString(doc).replaceAll("\r", "&#13;");
 }
 export function elements(node: Document | Element, name: string): Element[] {
   return Array.from(node.getElementsByTagNameNS("*", name));

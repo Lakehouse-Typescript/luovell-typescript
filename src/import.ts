@@ -43,6 +43,7 @@ interface RawCell {
   type: string;
   style: number;
   text: string;
+  hasValue?: boolean;
   formula?: string;
 }
 interface RawRow {
@@ -84,6 +85,7 @@ async function* xmlRows(archive: Archive, path: string) {
       else if (cell && !phonetic && (name === "v" || name === "t" || name === "f")) {
         capture = name;
         if (name === "f") cell.formula = "";
+        if (name === "v") cell.hasValue = true;
       }
     });
     const append = (value: string) => {
@@ -111,6 +113,7 @@ function decode(
   date1904: boolean,
 ): Scalar | Promise<string> {
   const s = cell.text;
+  if (cell.formula !== undefined && !cell.hasValue) return null;
   switch (cell.type) {
     case "str":
     case "inlineStr":

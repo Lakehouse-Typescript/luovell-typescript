@@ -133,3 +133,5 @@ export function csvStream(rows: Rows, options: CsvExportOptions = {}): Readable 
 export function writeCsv(rows: Rows, options?: CsvExportOptions): Promise<Buffer> {
   return bytes(csvStream(rows, options));
 }
+
+export type { Chunk as CsvChunk };

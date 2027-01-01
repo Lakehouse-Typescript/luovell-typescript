@@ -2,7 +2,7 @@
 
 Turn an Excel workbook into a CSV file or a PDF from Node.js. The `luovell` CLI and JavaScript module also let you stream spreadsheet rows and fill Excel and Word templates. This is an independent implementation of [Apache Luovell](https://github.com/apache/luovell).
 
-Node.js 20.19+ · [Quick start](#quick-start) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
+Node.js 20.19+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#command-line) · [Features](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/luovell-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 <a id="try-it-locally"></a>
 
@@ -18,9 +18,21 @@ node dist/cli.js query artifacts/inventory.xlsx --header --limit 2
 
 Look in `artifacts/` for `inventory.xlsx`, `inventory.csv` and `inventory.pdf`. The query returns **Maple desk** (€1,560) and **Reading lamp** (€540). Try `--limit 3` to include **Desk tray** (€370).
 
-## Install the local build
+<a id="install-the-local-build"></a>
 
-Run `npm pack` in the repository root. In your app, install the resulting archive with `npm install /path/to/luovell-typescript-0.1.0.tgz` and check the CLI with `npx luovell --help`.
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `luovell` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/luovell" --version
+```
+
+Use `npx luovell --help` in the project to explore the installed commands.
 
 ## Stream a workbook
 

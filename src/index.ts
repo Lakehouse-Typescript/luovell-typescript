@@ -11,7 +11,7 @@ export {
   type Rows,
   type Column,
 } from "./cells.js";
-export { parseCsv, csvStream, writeCsv, type CsvOptions, type CsvExportOptions } from "./csv.js";
+export { parseCsv, csvStream, writeCsv, type CsvOptions, type CsvExportOptions, type CsvChunk } from "./csv.js";
 export { type SheetInfo } from "./workbook.js";
 export type { ReadOptions, QueryOptions, RecordRow, CellInfo } from "./import.js";
 export {

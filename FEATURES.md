@@ -1,6 +1,10 @@
 # API guide
 
-[Start here](README.md) · [Working example](examples/report.mjs) · [Reference checks](reference/README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
+[Spreadsheet input](#spreadsheet-input) · [Spreadsheet output](#spreadsheet-output) · [Templates](#templates) · [PDF](#pdf) · [Resource handling](#resource-handling)
+
+[Working example](examples/report.mjs) · [Reference checks](reference/README.md)
 
 All imports come from `luovell-typescript`. The module exposes named functions and the grouped `MiniExcel`, `MiniWord` and `MiniPdf` APIs.
 

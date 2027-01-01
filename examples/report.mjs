@@ -1,3 +1,5 @@
+// Run `npm run demo` from the repository root.
+
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { convertToPdf, query, saveAs, saveWorkbook } from "luovell-typescript";

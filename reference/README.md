@@ -1,5 +1,7 @@
 # Interoperability checks
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
 Run `npm run test:interop` from the project root with Node.js 20.19+ and a Python environment containing `openpyxl`, `python-docx` and `pypdf`.
 
 ```sh

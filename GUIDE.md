@@ -1,6 +1,8 @@
 # Luovell workbooks, templates and commands
 
-[Quick start](README.md) · [Spreadsheet rows](#spreadsheet-rows) · [Fill a template](#fill-a-template) · [Command line](#command-line)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Features](FEATURES.md)
+
+[Spreadsheet rows](#spreadsheet-rows) · [Fill a template](#fill-a-template) · [Command line](#command-line)
 
 ## Spreadsheet rows
 

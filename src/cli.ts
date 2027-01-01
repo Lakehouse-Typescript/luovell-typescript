@@ -20,7 +20,7 @@ const usage = `Usage: luovell <command> [options]
 Stream spreadsheets and fill Office templates.
 
   -h, --help  Show this help
-  --version   Print the package version
+  --version   Print the installed version
 
 Examples:
 

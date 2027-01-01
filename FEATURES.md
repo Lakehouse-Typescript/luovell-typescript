@@ -82,7 +82,7 @@ CSV uses a comma and CRLF by default. Set `separator`, `newline`, `bom` or `esca
 
 `fillTemplate(input, data, options)` returns bytes. `saveAsByTemplate(output, input, data, options)` writes a file or writable stream. Both recognize DOCX and XLSX packages and retain other package parts such as media.
 
-- `{{name}}` and `{{customer.name}}` resolve own properties. Missing keys produce blanks by default. Use `strict: true` for an error naming the missing key.
+- `{{name}}` and `{{customer.name}}` resolve own properties. An absent key renders as a blank by default. Set `strict: true` to identify the key in an error message.
 - An array path such as `{{items.price}}` repeats the worksheet row, Word table row or standalone Word paragraph. Use one collection per repeating row. `{{$index}}` starts at one. Empty collections produce zero rows.
 - In Excel, a whole-cell placeholder retains the value type. Mixed content produces text. Row expansion adjusts worksheet dimensions, filters and merged ranges. The formula template `$=SUM(C{{$enumrowstart}}:C{{$enumrowend}})` uses the latest collection's first and last output rows. Use this syntax for totals over repeated data.
 - In Word, placeholders may span runs. The replacement uses the first run's formatting. Newlines become Word line breaks. Headers, footers, footnotes and endnotes use the same syntax. A nested collection inside a table can use `{{foreach{{teams.members.name}}endforeach}}`.

@@ -1,4 +1,4 @@
-# Luovell TypeScript
+# Luovell TypeScript - Fill Excel and Word templates and export PDFs
 
 Turn an Excel workbook into a CSV file or a PDF from Node.js. The `luovell` CLI and JavaScript module also let you stream spreadsheet rows and fill Excel and Word templates. This is an independent implementation of [Apache Luovell](https://github.com/apache/luovell).
 
